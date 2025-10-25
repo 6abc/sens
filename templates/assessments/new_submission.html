@@ -1,0 +1,57 @@
+{% extends 'assessments/base.html' %}
+
+{% block title %}New Assessment - Sensory Profile Assessment{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">New Sensory Profile Assessment</h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Child Information</h5>
+                </div>
+                <div class="card-body">
+                    {{ form.as_p }}
+                </div>
+            </div>
+
+            {% for category, category_questions in questions.items %}
+            <div class="card mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">{{ category|title|replace:'_',' ' }}</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Rate each item: 1 = Almost Never, 2 = Occasionally, 3 = Frequently, 4 = Almost Always</p>
+                    
+                    {% for question in category_questions %}
+                    {% with question_num=forloop.counter %}
+                    <div class="mb-3">
+                        <label class="form-label"><strong>{{ question_num }}. {{ question }}</strong></label>
+                        <div class="btn-group w-100" role="group">
+                            {% for value, label in frequency_choices %}
+                            <input type="radio" class="btn-check" name="{{ category }}_{{ question_num }}" 
+                                   id="{{ category }}_{{ question_num }}_{{ value }}" 
+                                   value="{{ value }}" required>
+                            <label class="btn btn-outline-primary" for="{{ category }}_{{ question_num }}_{{ value }}">
+                                {{ label }}
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endwith %}
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="mb-4">
+                <button type="submit" class="btn btn-primary btn-lg w-100">Submit Assessment</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

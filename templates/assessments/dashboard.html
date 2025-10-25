@@ -1,0 +1,46 @@
+{% extends 'assessments/base.html' %}
+
+{% block title %}Dashboard - Sensory Profile Assessment{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>My Submissions</h2>
+            <a href="{% url 'new_submission' %}" class="btn btn-primary">New Assessment</a>
+        </div>
+
+        {% if submissions %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Child Name</th>
+                            <th>Age</th>
+                            <th>Submission Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for submission in submissions %}
+                        <tr>
+                            <td>{{ submission.child_name }}</td>
+                            <td>{{ submission.child_age }}</td>
+                            <td>{{ submission.submission_date|date:"M d, Y H:i" }}</td>
+                            <td>
+                                <a href="{% url 'view_submission' submission.id %}" class="btn btn-sm btn-info">View Details</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <h5>No submissions yet</h5>
+                <p>Click "New Assessment" to create your first sensory profile assessment.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

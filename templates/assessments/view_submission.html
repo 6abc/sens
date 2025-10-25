@@ -1,0 +1,60 @@
+{% extends 'assessments/base.html' %}
+
+{% block title %}View Submission - Sensory Profile Assessment{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Assessment Details</h2>
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Child Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Name:</strong> {{ submission.child_name }}</p>
+                <p><strong>Age:</strong> {{ submission.child_age }}</p>
+                <p><strong>Submitted:</strong> {{ submission.submission_date|date:"M d, Y H:i" }}</p>
+            </div>
+        </div>
+
+        {% for category, responses in responses_by_category.items %}
+        <div class="card mb-4">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">{{ category|title|replace:'_',' ' }}</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th style="width: 70%">Question</th>
+                            <th>Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for response in responses %}
+                        <tr>
+                            <td>{{ response.question_number }}. {{ response.question_text }}</td>
+                            <td>
+                                <span class="badge 
+                                    {% if response.response == 1 %}bg-success
+                                    {% elif response.response == 2 %}bg-info
+                                    {% elif response.response == 3 %}bg-warning
+                                    {% else %}bg-danger
+                                    {% endif %}">
+                                    {{ response.get_response_display }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
