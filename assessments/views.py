@@ -103,18 +103,46 @@ def new_submission(request):
     })
 
 
+# @login_required
+# def view_submission(request, submission_id):
+#     submission = get_object_or_404(SensoryProfileSubmission, id=submission_id, user=request.user)
+#     responses = submission.responses.all()
+    
+#     responses_by_category = {}
+#     for response in responses:
+#         if response.category not in responses_by_category:
+#             responses_by_category[response.category] = []
+#         responses_by_category[response.category].append(response)
+    
+#     return render(request, 'assessments/view_submission.html', {
+#         'submission': submission,
+#         'responses_by_category': responses_by_category
+#     })
+
 @login_required
 def view_submission(request, submission_id):
-    submission = get_object_or_404(SensoryProfileSubmission, id=submission_id, user=request.user)
+    # Allow superusers to see all submissions
+    if request.user.is_superuser:
+        submission = get_object_or_404(SensoryProfileSubmission, id=submission_id)
+    else:
+        submission = get_object_or_404(SensoryProfileSubmission, id=submission_id, user=request.user)
+
     responses = submission.responses.all()
-    
+
+    # Group responses by category
     responses_by_category = {}
     for response in responses:
-        if response.category not in responses_by_category:
-            responses_by_category[response.category] = []
-        responses_by_category[response.category].append(response)
-    
+        responses_by_category.setdefault(response.category, []).append(response)
+
     return render(request, 'assessments/view_submission.html', {
         'submission': submission,
         'responses_by_category': responses_by_category
     })
+
+@login_required
+def submission_list(request):
+    if request.user.is_superuser:
+        submissions = SensoryProfileSubmission.objects.all()
+    else:
+        submissions = SensoryProfileSubmission.objects.filter(user=request.user)
+    return render(request, 'assessments/submission_list.html', {'submissions': submissions})

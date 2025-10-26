@@ -22,7 +22,7 @@
             {% for category, category_questions in questions.items %}
             <div class="card mb-4">
                 <div class="card-header bg-secondary text-white">
-                    <h5 class="mb-0">{{ category|title|replace:'_',' ' }}</h5>
+                    <h5 class="mb-0">{{ category|title|cut:"_" }}</h5>
                 </div>
                 <div class="card-body">
                     <p class="text-muted">Rate each item: 1 = Almost Never, 2 = Occasionally, 3 = Frequently, 4 = Almost Always</p>

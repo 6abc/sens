@@ -24,7 +24,7 @@
         {% for category, responses in responses_by_category.items %}
         <div class="card mb-4">
             <div class="card-header bg-secondary text-white">
-                <h5 class="mb-0">{{ category|title|replace:'_',' ' }}</h5>
+                <h5 class="mb-0">{{ category|title|cut:"_" }}</h5>
             </div>
             <div class="card-body">
                 <table class="table table-sm">
